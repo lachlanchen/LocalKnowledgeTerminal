@@ -91,6 +91,21 @@ omitted-step reasons and queued/failed preparation jobs for any selected node.
 It does not fabricate history to make a sparse graph look fuller. Repairing the
 underlying history remains the local-model/RAG worker's responsibility.
 
+## Interface languages
+
+Use the language selector in the header, or open [简体中文](http://127.0.0.1:8091/?lang=zh-Hans)
+or [繁體中文](http://127.0.0.1:8091/?lang=zh-Hant) directly. The eleven editions
+match the [profile README](https://github.com/lachlanchen/lachlanchen): English,
+Arabic, Spanish, French, Japanese, Korean, Vietnamese, Simplified Chinese,
+Traditional Chinese, German and Russian. Arabic uses right-to-left layout.
+
+The link's `lang` overrides the saved choice; otherwise the atlas uses your
+last selection, then the browser's languages. All translations are bundled.
+Switching does not reload the snapshot, move the camera, or change filters.
+**Record language** filters the actual data. Known node types and relationship
+names have localized display labels; the underlying identifiers are unchanged.
+Words, meanings, book excerpts and raw JSON stay in their source languages.
+
 ## Architecture and performance
 
 - `lib/snapshot.mjs`: read-only SQLite attachment, compact graph serialization,

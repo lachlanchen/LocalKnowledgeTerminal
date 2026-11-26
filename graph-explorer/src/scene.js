@@ -3,8 +3,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CATEGORIES, category } from './catalog.mjs';
 
 export class AtlasScene {
-  constructor(host, { onSelect, onStats, onError }) {
+  constructor(host, { onSelect, onStats, onError, badgeText }) {
     this.host = host; this.onSelect = onSelect; this.onStats = onStats;
+    this.badgeText = badgeText;
     this.positions = new Map(); this.visible = { nodes: [], links: [] };
     this.selected = null; this.labels = []; this.dimension = 3;
     this.reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,7 +20,7 @@ export class AtlasScene {
     this.renderer.toneMappingExposure = 1.25;
     const canvas = this.renderer.domElement;
     canvas.className = 'network-canvas'; canvas.tabIndex = 0;
-    canvas.setAttribute('aria-label', '3D knowledge network. Drag to rotate, right-drag to pan, wheel to zoom. Use search for keyboard selection.');
+    canvas.dataset.aria = 'canvasHelp';
     host.prepend(canvas);
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = true; this.controls.dampingFactor = 0.075;
@@ -57,7 +58,7 @@ export class AtlasScene {
       canvas.style.cursor = node ? 'pointer' : 'grab';
       this.tooltip.hidden = !node;
       if (node) {
-        this.tooltip.textContent = `${node.label}  /  ${node.language || node.kind || node.type}`;
+        this.tooltip.textContent = `${node.label}  /  ${this.badgeText(node)}`;
         this.tooltip.style.left = `${Math.min(event.offsetX + 16, host.clientWidth - 220)}px`;
         this.tooltip.style.top = `${Math.max(10, event.offsetY - 42)}px`;
       }
@@ -176,11 +177,16 @@ export class AtlasScene {
       .sort((a, b) => Number(b.id === this.selected) - Number(a.id === this.selected) || b.degree - a.degree).slice(0, 15)
       .map(node => {
         const element = document.createElement('div'); element.className = 'graph-label' + (node.id === this.selected ? ' selected' : '');
-        const badge = document.createElement('span'); badge.textContent = node.language || node.kind || node.type;
+        const badge = document.createElement('span'); badge.textContent = this.badgeText(node);
         const label = document.createElement('strong'); label.textContent = node.label;
         element.append(badge, label); element.style.setProperty('--node-color', CATEGORIES[category(node)].color);
         this.labelHost.append(element); return { node, element };
       });
+  }
+
+  refreshBadgeText() {
+    this.tooltip.hidden = true;
+    for (const { node, element } of this.labels) element.firstChild.textContent = this.badgeText(node);
   }
 
   updateGeometry() {

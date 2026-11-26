@@ -590,3 +590,8 @@ state, and arbitrary payloads are omitted. Coverage and correctness remain uneve
 a released snapshot does not update itself or guarantee every etymology is correct.
 Follow the standalone README to run on Windows, Linux, or macOS at
 `http://127.0.0.1:8091/`.
+
+For LKT’s [bundled snapshot explorer](graph-explorer/README.md#interface-languages),
+open [简体中文](http://127.0.0.1:8091/?lang=zh-Hans) or
+[繁體中文](http://127.0.0.1:8091/?lang=zh-Hant). Its header switches among
+11 interface languages without changing the graph data or your selection.
